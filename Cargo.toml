@@ -1,0 +1,65 @@
+[package]
+name = "dvutil"
+version = "2.2.0"
+edition = "2021"
+authors = ["dvutil contributors"]
+description = "Domain Volume Utilization Tool - Libvirt storage analysis with JSON output support for automation"
+license = "MIT"
+homepage = "https://github.com/tep/dvutil"
+repository = "https://github.com/tep/dvutil"
+keywords = ["libvirt", "virtualization", "storage", "analysis", "kvm"]
+categories = ["command-line-utilities", "system-administration"]
+readme = "README.md"
+
+[dependencies]
+# Command line argument parsing
+clap = { version = "4.0", features = ["derive"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# LibVirt bindings
+virt = "0.3"
+
+# XML parsing
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+quick-xml = { version = "0.30", features = ["serialize"] }
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Terminal width detection
+terminal_size = "0.2"
+
+# Table formatting for human-readable output
+tabled = "0.10"
+
+# Configuration file parsing
+toml = "0.5"
+
+# Home directory detection
+dirs = "4.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.10"
+
+[dev-dependencies]
+# Testing framework
+tokio-test = "0.4"
+tempfile = "3.8"
+
+[[bin]]
+name = "dvutil"
+path = "src/main.rs"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
